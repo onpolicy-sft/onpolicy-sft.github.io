@@ -727,6 +727,10 @@ html #efficiency #effboard { border: 0; background: none; box-shadow: none; }
   #relate .rl-p { font-size: 19px; }
 }
 @media (max-width: 980px) { .nav-links li.nav-relate { display: none; } }
+html[data-theme="light"] #relate.ground-wash {
+  --bg: #e6dece; --bg-2: #dfd7c8; --panel: #dfd7c8; --line: #d0c7b5; --hair: #d0c7b5; --c-hollow: #d0c7b5; --term-edge: #d0c7b5;
+  --matcha-100: #dfd7c8; background: #e6dece;
+}
 #sim {
   --s-lab: var(--text3); --s-lab2: var(--text2); --s-ez: cubic-bezier(.2, .7, .2, 1); }
 #sim .sim-say { margin-top: 18px; max-width: 62ch; }
@@ -1337,6 +1341,7 @@ html[data-theme="light"] .hero-affil { color: rgba(246, 242, 235, .78); }
           <a class="btn primary" href="#" data-open-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video <span class="sub">2 min</span></a>
           <a class="btn" href="media/paper/on_policy_sft_for_robot_manipulation.pdf" target="_blank" rel="noopener" data-link="paper">Paper</a>
           <a class="btn" href="https://github.com/onpolicy-sft/onpolicy-sft" target="_blank" rel="noopener" data-link="code">Code</a>
+          <a class="btn" href="https://x.com/mangahomanga/status/2133999732053741865" target="_blank" rel="noopener" data-link="x">X thread</a>
         </div>
       </div>
     </div>
@@ -1510,9 +1515,9 @@ html[data-theme="light"] .hero-affil { color: rgba(246, 242, 235, .78); }
   <div class="wrap">
     <h2 class="h-sec">How does on-policy SFT differ from rejection sampling and AWR?</h2>
     <div class="rl-blocks">
-      <p class="rl-p"><b class="rl-lead">Our method creates cheap intermediate rewards by identifying <span class="hl">physical milestones</span> (e.g. touch, grasp, and lift for picking).</b> We label each rollout by the furthest milestone it reaches and learn more from the rollouts that reach <span class="hl">less frequent milestones</span>. We update the policy with a <span class="hl">weighted regression loss</span> inside a <span class="hl">trust region</span>.</p>
+      <p class="rl-p"><b class="rl-lead">Our method creates cheap intermediate rewards by identifying <span class="hl">physical milestones</span> (e.g. touch, grasp, and lift for picking).</b> We label each rollout by the furthest milestone it reaches and learn more from the rollouts that reach <span class="hl">less frequent milestones</span>. We update the policy with a <span class="hl">weighted regression loss</span> inside a <span class="hl">trust region</span>. Milestones are checked using <span class="hl">privileged state in simulation</span> and <span class="hl">human annotations in real-world experiments</span>. No additional demonstrations or corrective actions are provided. Milestones can also be easily extended to be checked by <span class="hl">frontier VLMs or robotic reward models</span>.</p>
       <p class="rl-p"><b class="rl-lead">Rejection sampling imitates only fully successful rollouts, and we show in the paper that it doesn’t work for sparse-reward online RL: it keeps too few rollouts, with too little variation.</b> It also weighs every successful rollout the same, even when parts of the motion already succeed very often, so updates tend to fit the details of each sample instead of learning the general motion. Milestones give an elegant way to avoid this overfitting. We train mostly on rollouts that reach <span class="hl">less frequent milestones</span>, with a little training on more frequent ones to preserve the motion of the easier milestones. This small <span class="hl">curriculum</span> ensures that at every step the policy learns something real rather than overfitted details.</p>
-      <p class="rl-p"><b class="rl-lead">From AWR we take the update rule that sets the weight of each rollout’s loss, but the rest of the framework is different.</b> AWR learns a <span class="hl">value function</span> to estimate advantages, and we show in the paper that training a critic is sample-inefficient. We learn no value function or reward model: the weight comes from <span class="hl">how rarely the round reaches each milestone</span>. AWR weights every state-action pair separately, while we pass a rollout’s weight only to the <span class="hl">action chunks leading up to its milestone</span>. AWR learns off-policy from a buffer of all past data, while we stay strictly on-policy, use each round once, and keep the policy close to the one that collected it.</p>
+      <p class="rl-p"><b class="rl-lead">From AWR we take the update rule that sets the weight of each rollout’s loss, but the rest of the framework is different.</b> AWR learns a <span class="hl">value function</span> to estimate advantages, and we show in the paper that training a critic is sample-inefficient. We learn no value function or reward model: the weight comes from <span class="hl">how rarely the round reaches each milestone</span>. AWR weights every state-action pair separately, while we pass a rollout’s weight only to the <span class="hl">action chunks leading up to its milestone</span>. Standard AWR uses experience replay, while we stay strictly on-policy, use each round once, and keep the policy close to the one that collected it.</p>
       <p class="rl-p"><b class="rl-lead">Beyond which data we use and how we use it, our framework adds other useful components.</b> For example, we show that adding a <span class="hl">trust-region regularizer</span> to the regression loss makes training generalize. Another fundamental benefit is that we never assign scalar reward values. We only need an <span class="hl">order of milestones</span> (e.g. touched, grasped, lifted, held), whereas AWR’s returns depend on the scale of the reward and its temperature.</p>
     </div>
   </div>
@@ -1620,6 +1625,7 @@ html[data-theme="light"] .hero-affil { color: rgba(246, 242, 235, .78); }
       <a class="btn primary" href="#" data-open-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video <span class="sub">2 min</span></a>
       <a class="btn" href="media/paper/on_policy_sft_for_robot_manipulation.pdf" target="_blank" rel="noopener" data-link="paper">Paper</a>
       <a class="btn" href="https://github.com/onpolicy-sft/onpolicy-sft" target="_blank" rel="noopener" data-link="code">Code</a>
+      <a class="btn" href="https://x.com/mangahomanga/status/2133999732053741865" target="_blank" rel="noopener" data-link="x">X thread</a>
     </div>
   </div>
   <div class="foot-meta wrap">
