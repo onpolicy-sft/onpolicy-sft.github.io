@@ -632,6 +632,21 @@ html[data-theme="light"] #real #realshow .tabs.tb-tight button { padding-left: 1
   html[data-theme="light"] #real .rwv:not(.tall) .rw-cell .tn, html[data-theme="light"] #real .rwv:not(.tall) .rw-cell .res,
   html[data-theme="light"] #real .rwv:not(.tall) .rw-cell .spd { font-size: 12px; }
 }
+html[data-theme="light"] #insight, #insight {
+  --bg: var(--matcha-700, #424d25); --text: var(--cream, #f6f2eb); --text2: var(--matcha-100, #e9ede1); --ki-tint: var(--matcha-300, #b8c3a0);
+  background: var(--bg); color: var(--text); position: relative; z-index: 2;
+  margin-top: var(--sec-space, 120px); padding: clamp(64px, 7vw, 120px) 0 clamp(72px, 7.6vw, 128px);
+}
+html[data-theme="light"] #insight::before, #insight::before { display: none; }
+#insight .ki-label { margin: 0 0 clamp(18px, 1.8vw, 28px); display: flex; align-items: flex-end; gap: 16px;
+  font-family: var(--font-head, var(--font)); font-weight: 600; font-size: clamp(15px, 1.1vw, 18px); letter-spacing: 0;
+  color: var(--ki-tint); line-height: 1; }
+#insight .ki-mark { display: block; width: clamp(34px, 2.9vw, 50px); height: auto; flex: none; }
+#insight .ki-quote { margin: 0; max-width: 1000px; font-family: var(--font-head, var(--font)); font-weight: 600; color: var(--text);
+  font-size: clamp(30px, min(3.2vw, var(--w-wide) * 52 / 1240), 52px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+@media (max-width: 640px) {
+  #insight .ki-quote { font-size: 28px; line-height: 1.27; }
+}
 #efficiency .eff-h { margin-bottom: 32px; }
 #efficiency .eff-win { margin-top: 48px; width: 100%; }
 #efficiency .eff-win canvas { display: block; margin: 0 auto; }
@@ -700,6 +715,18 @@ html #efficiency #effboard { border: 0; background: none; box-shadow: none; }
   .mp-sub .mp-u { margin: 0; }
 }
 @media (min-width: 701px) { .mp-win { width: var(--mp-vw, 100%); margin-inline: auto; } }
+#relate .rl-insight { margin: 0; max-width: 1040px; font-family: var(--font-head, var(--font)); font-weight: 600; color: var(--text);
+  font-size: clamp(26px, min(2.6vw, var(--w-wide) * 40 / 1240), 40px); line-height: 1.3; letter-spacing: -0.005em; text-wrap: pretty; }
+#relate .rl-blocks { margin-top: 0; display: flex; flex-direction: column; gap: clamp(28px, 2.8vw, 42px); max-width: 920px; }
+#relate .rl-p { margin: 0; color: var(--text2); font-size: clamp(20px, min(1.55vw, var(--w-wide) * 24 / 1240), 24px); line-height: 1.55; }
+#relate .rl-lead { color: var(--text); font-weight: 600; }
+#relate span.hl { color: var(--c-tops); font-weight: 500; }
+#relate .rl-lead span.hl { font-weight: 600; }
+@media (max-width: 640px) {
+  #relate .rl-insight { font-size: 25px; }
+  #relate .rl-p { font-size: 19px; }
+}
+@media (max-width: 980px) { .nav-links li.nav-relate { display: none; } }
 #sim {
   --s-lab: var(--text3); --s-lab2: var(--text2); --s-ez: cubic-bezier(.2, .7, .2, 1); }
 #sim .sim-say { margin-top: 18px; max-width: 62ch; }
@@ -1286,6 +1313,7 @@ html[data-theme="light"] .hero-affil { color: rgba(246, 242, 235, .78); }
       <li><a href="#real">Real robot</a></li>
       <li><a href="#efficiency">Practice</a></li>
       <li><a href="#method">Method</a></li>
+      <li class="nav-relate"><a href="#relate">Related methods</a></li>
       <li><a href="#sim">Comparison</a></li>
     </ol>
   </div>
@@ -1446,6 +1474,12 @@ html[data-theme="light"] .hero-affil { color: rgba(246, 242, 235, .78); }
     </div>
   </div>
 </section>
+<section class="sec" id="insight" aria-label="Key insight">
+  <div class="wrap">
+    <p class="ki-label"><svg class="ki-mark" viewBox="0 0 40 30" aria-hidden="true" focusable="false"><path d="M9 0h9L11 30H1zM29 0h9l-7 30h-10z" fill="currentColor"/></svg>Key insight</p>
+    <p class="ki-quote">When a robot has a strong pretrained prior but very little experience in a new environment, exploiting the physical structure of the task may be more effective than learning a value function to evaluate its behavior.</p>
+  </div>
+</section>
 <section class="sec ground-wash" id="efficiency" aria-label="Rollouts needed">
   <div class="wrap">
     <h2 class="h-sec eff-h">We let the robot practice for 40 rollouts, and <span class="acc">only 40 rollouts</span>.</h2>
@@ -1469,6 +1503,17 @@ html[data-theme="light"] .hero-affil { color: rgba(246, 242, 235, .78); }
         <video id="mpvid" muted playsinline loop preload="metadata" poster="media/method/method_poster.jpg" disablepictureinpicture
                aria-label="Animation of one round: rollouts, grading by milestones, tilting, regression and the trust region"></video>
       </div>
+    </div>
+  </div>
+</section>
+<section class="sec ground-wash" id="relate">
+  <div class="wrap">
+    <h2 class="h-sec">How does on-policy SFT differ from rejection sampling and AWR?</h2>
+    <div class="rl-blocks">
+      <p class="rl-p"><b class="rl-lead">Overall, our method creates cheap intermediate rewards through identifying <span class="hl">physical milestones</span> (e.g. touch, grasp, lift for picking).</b> We label each rollout by the furthest milestone it reaches, and learn the rollouts that achieve <span class="hl">less frequent milestones</span> more. We update with a <span class="hl">weighted regression loss</span> with a <span class="hl">trust region</span>.</p>
+      <p class="rl-p"><b class="rl-lead">Rejection sampling takes only fully successful rollouts to imitate, and we have shown in the paper that rejection sampling doesn’t work for sparse-reward online RL, because it samples too few rollouts and variations.</b> Also, rejection sampling weighs every successful rollout the same, even if parts of the motion have already succeeded very frequently, as updates tend to fit in the overfitted details of each sample instead of learning the general motion. For our update, milestones provide an elegant way to avoid this overfitting. We train on rollouts that reach <span class="hl">less frequent milestones</span> with a little bit training on more-frequent rollouts to preserve the easier milestones’ motion. This small <span class="hl">curriculum learning</span> makes sure that at every step the policy is learning something real, not overfitted details.</p>
+      <p class="rl-p"><b class="rl-lead">For AWR, we use its update rule to set the weight of each rollout’s loss, but the rest of the framework is different.</b> AWR learns a <span class="hl">value function</span> to estimate advantages, and we have demonstrated that training a critic is sample-inefficient in the paper. We learn no value function or reward model, and the weight comes from <span class="hl">how rarely the round reaches each milestone</span>. AWR weights every state-action pair separately, while we pass a rollout’s weight only to the <span class="hl">action chunks leading up to its milestone</span>. AWR learns off-policy from a buffer of all past data, while we stay strictly on-policy, use each round once, and keep the policy close to the one that collected it.</p>
+      <p class="rl-p"><b class="rl-lead">Beyond this difference in which data is used and how the data is used, we also provide additional useful components to our framework.</b> For example, we’ve shown that adding a <span class="hl">trust-region regularizer</span> to the regression loss makes the training generalizable. Another fundamental benefit of our method is that we don’t need to assign scalar values for the reward. We only need an <span class="hl">order of milestones</span> (e.g. from touched, grasped, lifted, to held), and AWR’s return depends on the size of the reward and its temperature.</p>
     </div>
   </div>
 </section>
